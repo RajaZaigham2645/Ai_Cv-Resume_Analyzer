@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer - Professional Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>" type="image/svg+xml">
+</head>
+<body>
+    <!-- ============================================
+    NAVIGATION - Black Glassmorphism
+    ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <span>AI Resume <span class="highlight">Analyzer</span></span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#analyzer" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#features"><i class="fas fa-star"></i> Features</a></li>
+                <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#analyzer" class="btn-glow">
+                    <i class="fas fa-rocket"></i> Get Started
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+    HERO SECTION - Dark Gradient
+    ============================================ -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-sparkles"></i>
+                    AI-Powered Analysis
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                <h1>
+                    Transform Your Resume<br>
+                    <span class="gradient-text">With AI Intelligence</span>
+                </h1>
+                <p>
+                    Get instant, AI-driven feedback on your resume. Optimize for ATS,
+                    identify strengths and weaknesses, and land your dream job faster.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#analyzer" class="btn-primary-glow">
+                        <i class="fas fa-upload"></i> Analyze Now
+                        <span class="btn-shine"></span>
+                    </a>
+                    <a href="#features" class="btn-secondary-dark">
+                        <i class="fas fa-play-circle"></i> Learn More
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Resumes Analyzed</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">96%</span>
+                        <span class="stat-label">Accuracy Rate</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">4.9</span>
+                        <span class="stat-label">User Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    MAIN ANALYZER SECTION - Dark Theme
+    ============================================ -->
+    <section class="analyzer-section" id="analyzer">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ANALYZER</span>
+                <h2>Upload & Analyze Your Resume</h2>
+                <p>Get comprehensive AI-powered analysis in seconds</p>
+            </div>
+
+            <!-- Analyzer Card -->
+            <div class="analyzer-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <h3>Upload Your Resume</h3>
+                        <p>Supported format: PDF (Max 16MB)</p>
+                    </div>
+                </div>
+                
+                <!-- Upload Area -->
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content" id="uploadContent">
+                        <div class="upload-icon-wrapper">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        </div>
+                        <h4>Drag & Drop Your Resume</h4>
+                        <p>or click to browse files</p>
+                        <span class="file-types">
+                            <i class="fas fa-file-pdf"></i> PDF only
+                        </span>
+                        <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open"></i> Choose File
+                        </button>
+                    </div>
+                    
+                    <div class="file-info" id="fileInfo">
+                        <div class="file-icon-wrapper">
+                            <i class="fas fa-file-pdf file-icon"></i>
+                        </div>
+                        <div class="file-details">
+                            <span class="file-name" id="fileName">resume.pdf</span>
+                            <span class="file-size" id="fileSize">2.4 MB</span>
+                        </div>
+                        <button class="btn-remove" onclick="removeFile()" aria-label="Remove file">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                </div>
+
+                <!-- Job Description -->
+                <div class="job-description-section">
+                    <div class="jd-header">
+                        <label for="jobDescription">
+                            <i class="fas fa-briefcase"></i> Job Description
+                            <span class="optional">(Optional)</span>
+                        </label>
+                        <span class="char-count" id="charCount">0 / 2000</span>
+                    </div>
+                    <textarea 
+                        id="jobDescription" 
+                        placeholder="Paste the job description here to get tailored suggestions and improve your ATS score..."
+                        maxlength="2000"
+                    ></textarea>
+                    <div class="jd-hint">
+                        <i class="fas fa-info-circle"></i> 
+                        Paste job description for better analysis
+                    </div>
+                </div>
+
+                <!-- Analyze Button -->
+                <button type="button" class="btn-analyze-glow" id="analyzeBtn" onclick="analyzeResume()" disabled>
+                    <div class="btn-content">
+                        <i class="fas fa-robot"></i>
+                        <span>Analyze Resume</span>
+                        <span class="shortcut">Ctrl+Enter</span>
+                    </div>
+                    <div class="btn-glow-effect"></div>
+                </button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                <div class="spinner-ring"></div>
+                <div class="spinner-content">
+                    <i class="fas fa-robot"></i>
+                    <p>AI is analyzing your resume...</p>
+                    <span>This may take a few seconds</span>
+                </div>
+            </div>
+
+            <!-- ============================================
+            RESULTS SECTION - COMPLETE REDESIGNED
+            ============================================ -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <div class="results-title">
+                        <i class="fas fa-file-alt"></i>
+                        <h2>Resume Analysis Report</h2>
+                        <span class="result-timestamp" id="resultTimestamp"></span>
+                    </div>
+                    <div class="results-actions">
+                        <button class="btn-action-icon" onclick="downloadReport()" title="Download Report">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="btn-action-icon" onclick="window.print()" title="Print Report">
+                            <i class="fas fa-print"></i>
+                        </button>
+                        <button class="btn-action-icon" onclick="resetAnalyzer()" title="New Analysis">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="results-main">
+                        <div class="result-card personal-info-card">
+                            <div class="card-badge">Personal Info</div>
+                            <div id="personalInfoContainer"></div>
+                        </div>
+
+                        <div class="result-card summary-card">
+                            <div class="card-badge">Summary</div>
+                            <div id="summaryContainer"></div>
+                        </div>
+
+                        <div class="result-card experience-card">
+                            <div class="card-header-with-count">
+                                <div class="card-title-section">
+                                    <i class="fas fa-briefcase"></i>
+                                    <h3>Work Experience</h3>
+                                </div>
+                                <span class="item-count-badge" id="expCount">0</span>
+                            </div>
+                            <div id="experienceContainer"></div>
+                        </div>
+
+                        <div class="result-card projects-card">
+                            <div class="card-header-with-count">
+                                <div class="card-title-section">
+                                    <i class="fas fa-folder-open"></i>
+                                    <h3>Projects</h3>
+                                </div>
+                                <span class="item-count-badge" id="projectCount">0</span>
+                            </div>
+                            <div id="projectsContainer"></div>
+                        </div>
+
+                        <div class="result-card education-card">
+                            <div class="card-header-with-count">
+                                <div class="card-title-section">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <h3>Education</h3>
+                                </div>
+                                <span class="item-count-badge" id="eduCount">0</span>
+                            </div>
+                            <div id="educationContainer"></div>
+                        </div>
+
+                        <div class="result-card skills-card">
+                            <div class="card-title-section">
+                                <i class="fas fa-tasks"></i>
+                                <h3>Skills Analysis</h3>
+                            </div>
+                            <div id="skillsAnalysisContainer"></div>
+                        </div>
+
+                        <div class="result-card career-card">
+                            <div class="card-title-section">
+                                <i class="fas fa-rocket"></i>
+                                <h3>Career Recommendations</h3>
+                            </div>
+                            <div id="careerContainer"></div>
+                        </div>
+                    </div>
+
+                    <div class="results-sidebar">
+                        <div class="result-card ats-score-card">
+                            <div class="card-title-section">
+                                <i class="fas fa-chart-line"></i>
+                                <h3>ATS Score</h3>
+                            </div>
+                            <div class="score-container">
+                                <div class="circular-progress">
+                                    <svg viewBox="0 0 120 120">
+                                        <circle class="bg-circle" cx="60" cy="60" r="54"/>
+                                        <circle class="progress-circle" id="atsCircle" cx="60" cy="60" r="54"
+                                                stroke-dasharray="339.292" stroke-dashoffset="339.292"/>
+                                    </svg>
+                                    <div class="score-text">
+                                        <span class="score-number" id="atsScore">0</span>
+                                        <span class="score-label">/ 100</span>
+                                    </div>
+                                </div>
+                                <div class="score-status" id="scoreStatus">Excellent</div>
+                                <div class="score-breakdown" id="scoreBreakdown"></div>
+                            </div>
+                        </div>
+
+                        <div class="result-card strengths-card">
+                            <div class="card-header-with-count">
+                                <div class="card-title-section">
+                                    <i class="fas fa-check-circle" style="color: #10B981;"></i>
+                                    <h3>Strengths</h3>
+                                </div>
+                                <span class="item-count-badge" id="strengthCount">0</span>
+                            </div>
+                            <ul class="result-list" id="strengthsList">
+                                <li class="placeholder">Analysis pending...</li>
+                            </ul>
+                        </div>
+
+                        <div class="result-card weaknesses-card">
+                            <div class="card-header-with-count">
+                                <div class="card-title-section">
+                                    <i class="fas fa-exclamation-circle" style="color: #F59E0B;"></i>
+                                    <h3>Areas for Improvement</h3>
+                                </div>
+                                <span class="item-count-badge" id="weaknessCount">0</span>
+                            </div>
+                            <ul class="result-list" id="weaknessesList">
+                                <li class="placeholder">Analysis pending...</li>
+                            </ul>
+                        </div>
+
+                        <div class="result-card missing-skills-card">
+                            <div class="card-title-section">
+                                <i class="fas fa-lightbulb" style="color: #8B5CF6;"></i>
+                                <h3>Suggested Skills</h3>
+                            </div>
+                            <div class="skills-container" id="skillsContainer">
+                                <span class="placeholder">Analysis pending...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section" id="chartsSection" style="display: none;">
+                    <div class="charts-header">
+                        <h3><i class="fas fa-chart-pie"></i> Visual Analytics</h3>
+                        <span class="charts-badge">Interactive</span>
+                    </div>
+                    
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4>Skills Radar</h4>
+                                <p>Overall skill assessment</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="radarChart" width="400" height="350"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h4>Skills Distribution</h4>
+                                <p>Technical proficiency levels</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="barChart" width="400" height="350"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card chart-full">
+                            <div class="chart-header">
+                                <h4>ATS Breakdown</h4>
+                                <p>Score breakdown by category</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="horizontalBarChart" width="600" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-actions-bottom">
+                    <button class="btn-action" onclick="getSuggestions()">
+                        <i class="fas fa-lightbulb"></i> Get Suggestions
+                    </button>
+                    <button class="btn-action" onclick="downloadReport()">
+                        <i class="fas fa-download"></i> Download Report
+                    </button>
+                    <button class="btn-action" onclick="resetAnalyzer()">
+                        <i class="fas fa-redo"></i> New Analysis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    FEATURES SECTION - Dark Cards
+    ============================================ -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">FEATURES</span>
+                <h2>Why Choose AI Resume Analyzer?</h2>
+                <p>Advanced AI-powered features to optimize your resume</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Analysis</h3>
+                    <p>Advanced AI algorithms analyze your resume for strengths, weaknesses, and optimization opportunities.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>ATS Optimization</h3>
+                    <p>Get an ATS score and specific recommendations to improve your resume's compatibility with tracking systems.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Smart Suggestions</h3>
+                    <p>Receive personalized suggestions for missing skills and improvements to make your resume stand out.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Instant Results</h3>
+                    <p>Get comprehensive analysis results in seconds, saving you time and helping you make quick improvements.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Privacy First</h3>
+                    <p>Your resume data is processed securely and never stored. Complete privacy and confidentiality guaranteed.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Access your resume analysis from any device. Fully responsive design for desktop, tablet, and mobile.</p>
+                    <div class="feature-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    HOW IT WORKS - Process Steps
+    ============================================ -->
+    <section class="how-it-works" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">PROCESS</span>
+                <h2>How It Works</h2>
+                <p>Four simple steps to optimize your resume</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fas fa-upload"></i></div>
+                    <h3>Upload Resume</h3>
+                    <p>Upload your PDF resume to get started</p>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI Analysis</h3>
+                    <p>Our AI analyzes your resume content</p>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>Get Results</h3>
+                    <p>Receive detailed analysis and suggestions</p>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Optimize</h3>
+                    <p>Improve your resume based on insights</p>
+                    <div class="step-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    FOOTER - Dark Theme
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section brand-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-brain"></i>
+                        <span>AI Resume <span class="highlight">Analyzer</span></span>
+                    </div>
+                    <p>
+                        Empowering job seekers with AI-driven resume insights and optimization.
+                    </p>
+                    <div class="footer-trust">
+                        <span><i class="fas fa-check-circle"></i> Trusted by 10K+ users</span>
+                        <span><i class="fas fa-shield-alt"></i> 100% Privacy</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#analyzer"><i class="fas fa-chevron-right"></i> Analyze Resume</a>
+                    <a href="#features"><i class="fas fa-chevron-right"></i> Features</a>
+                    <a href="#about"><i class="fas fa-chevron-right"></i> How It Works</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Blog</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Help Center</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> FAQ</a>
+                    <a href="#"><i class="fas fa-chevron-right"></i> Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <p>Follow us for updates and tips</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="footer-email">
+                        <i class="fas fa-envelope"></i> support@airesume.com
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2024 AI Resume Analyzer. All rights reserved.
+                    Made with <i class="fas fa-heart"></i> for job seekers
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    JAVASCRIPT
+    ============================================ -->
+    <script src="script.js"></script>
+
+    <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Character counter for job description
+        const jdTextarea = document.getElementById('jobDescription');
+        const charCount = document.getElementById('charCount');
+
+        jdTextarea.addEventListener('input', function() {
+            const count = this.value.length;
+            charCount.textContent = `${count} / 2000`;
+        });
+
+        console.log('%c🚀 AI Resume Analyzer', 'font-size: 24px; font-weight: bold; color: #8B5CF6;');
+        console.log('%c📌 Keyboard Shortcuts:', 'font-size: 14px; font-weight: bold;');
+        console.log('  Ctrl+Enter - Analyze resume');
+        console.log('  Escape - Close modals');
+    </script>
+</body>
+</html>
